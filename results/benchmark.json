@@ -1,0 +1,61 @@
+{
+  "relational": {
+    "full_fetch_ms_median": 38.437646000033965,
+    "full_fetch_ms_p90": 47.25573399991845,
+    "single_lookup_ms_median": 1.0015475000386687,
+    "filter_ms_median": 4.205134500011809,
+    "filter_rows": 2128,
+    "storage_kb": 3008.0,
+    "rf_f1": 0.6241758241758242,
+    "rf_auc": 0.8454842543077837
+  },
+  "jsonb": {
+    "full_fetch_ms_median": 38.03629049997426,
+    "full_fetch_ms_p90": 49.16582600003494,
+    "single_lookup_ms_median": 0.2850029999876824,
+    "filter_ms_median": 1.6983410000079857,
+    "filter_rows": 2128,
+    "storage_kb": 8496.0,
+    "rf_f1": 0.6241758241758242,
+    "rf_auc": 0.8454842543077837
+  },
+  "jsonb_filter_plan": [
+    "Bitmap Heap Scan on customer_documents  (cost=33.46..603.90 rows=2275 width=11) (actual time=0.358..2.721 rows=2128 loops=1)",
+    "  Recheck Cond: (doc @> '{\"billing\": {\"contract\": \"Month-to-month\"}, \"services\": {\"internet\": \"Fiber optic\"}}'::jsonb)",
+    "  Heap Blocks: exact=539",
+    "  ->  Bitmap Index Scan on ix_customer_documents_gin  (cost=0.00..32.89 rows=2275 width=0) (actual time=0.298..0.298 rows=2128 loops=1)",
+    "        Index Cond: (doc @> '{\"billing\": {\"contract\": \"Month-to-month\"}, \"services\": {\"internet\": \"Fiber optic\"}}'::jsonb)",
+    "Planning Time: 0.197 ms",
+    "Execution Time: 2.811 ms"
+  ],
+  "relational_filter_plan": [
+    "Hash Join  (cost=385.95..542.62 rows=783 width=11) (actual time=3.400..4.496 rows=2128 loops=1)",
+    "  Hash Cond: ((c.customer_id)::text = (b.customer_id)::text)",
+    "  ->  Seq Scan on customers c  (cost=0.00..122.43 rows=7043 width=11) (actual time=0.004..0.365 rows=7043 loops=1)",
+    "  ->  Hash  (cost=376.16..376.16 rows=783 width=22) (actual time=3.387..3.394 rows=2128 loops=1)",
+    "        Buckets: 4096 (originally 1024)  Batches: 1 (originally 1)  Memory Usage: 145kB",
+    "        ->  Hash Join  (cost=192.49..376.16 rows=783 width=22) (actual time=1.437..3.058 rows=2128 loops=1)",
+    "              Hash Cond: ((b.customer_id)::text = (s.customer_id)::text)",
+    "              ->  Hash Join  (cost=1.05..168.09 rows=2348 width=11) (actual time=0.014..1.084 rows=3875 loops=1)",
+    "                    Hash Cond: (b.contract_type_id = ct.contract_type_id)",
+    "                    ->  Seq Scan on billing_accounts b  (cost=0.00..122.43 rows=7043 width=13) (actual time=0.001..0.385 rows=7043 loops=1)",
+    "                    ->  Hash  (cost=1.04..1.04 rows=1 width=2) (actual time=0.008..0.010 rows=1 loops=1)",
+    "                          Buckets: 1024  Batches: 1  Memory Usage: 9kB",
+    "                          ->  Seq Scan on contract_types ct  (cost=0.00..1.04 rows=1 width=2) (actual time=0.003..0.004 rows=1 loops=1)",
+    "                                Filter: ((name)::text = 'Month-to-month'::text)",
+    "                                Rows Removed by Filter: 2",
+    "              ->  Hash  (cost=162.09..162.09 rows=2348 width=11) (actual time=1.411..1.413 rows=3096 loops=1)",
+    "                    Buckets: 4096  Batches: 1  Memory Usage: 163kB",
+    "                    ->  Hash Join  (cost=1.05..162.09 rows=2348 width=11) (actual time=0.013..1.103 rows=3096 loops=1)",
+    "                          Hash Cond: (s.internet_type_id = it.internet_type_id)",
+    "                          ->  Seq Scan on subscriptions s  (cost=0.00..116.43 rows=7043 width=13) (actual time=0.002..0.358 rows=7043 loops=1)",
+    "                          ->  Hash  (cost=1.04..1.04 rows=1 width=2) (actual time=0.003..0.004 rows=1 loops=1)",
+    "                                Buckets: 1024  Batches: 1  Memory Usage: 9kB",
+    "                                ->  Seq Scan on internet_types it  (cost=0.00..1.04 rows=1 width=2) (actual time=0.001..0.002 rows=1 loops=1)",
+    "                                      Filter: ((name)::text = 'Fiber optic'::text)",
+    "                                      Rows Removed by Filter: 2",
+    "Planning Time: 0.454 ms",
+    "Execution Time: 4.594 ms"
+  ],
+  "repeats": 200
+}

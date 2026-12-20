@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#57606a"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#0969da"/></marker>
+  </defs>
+  <rect width="1200" height="700" fill="#ffffff"/>
+  <text x="40" y="44" font-size="22" font-weight="700" fill="#1f2328">ChurnGuard architecture: a two-way flow between PostgreSQL and the ML model</text>
+  <text x="40" y="70" fill="#57606a">Single machine, Docker Compose (2 containers). Grey arrows: data read. Blue arrows: model output written back to the database.</text>
+
+  <!-- docker host boundary -->
+  <rect x="262" y="100" width="898" height="560" rx="14" fill="none" stroke="#8c959f" stroke-dasharray="6 5"/>
+  <text x="282" y="126" font-weight="600" fill="#57606a">Docker host (docker-compose.yml)</text>
+
+  <!-- Source -->
+  <rect x="40" y="200" width="180" height="96" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+  <text x="130" y="232" text-anchor="middle" font-weight="700" fill="#1f2328">Kaggle dataset</text>
+  <text x="130" y="254" text-anchor="middle" fill="#57606a">Telco Customer Churn</text>
+  <text x="130" y="274" text-anchor="middle" fill="#57606a">7,043 rows, 21 columns</text>
+
+  <!-- Client -->
+  <rect x="40" y="470" width="180" height="96" rx="10" fill="#f6f8fa" stroke="#57606a"/>
+  <text x="130" y="502" text-anchor="middle" font-weight="700" fill="#1f2328">Client</text>
+  <text x="130" y="524" text-anchor="middle" fill="#57606a">Web browser / curl</text>
+  <text x="130" y="544" text-anchor="middle" fill="#57606a">dashboard + REST</text>
+
+  <!-- app container -->
+  <rect x="280" y="150" width="380" height="480" rx="12" fill="#fbfcfd" stroke="#8c959f"/>
+  <text x="300" y="176" font-weight="600" fill="#57606a">Container "app"  (Python 3.13)</text>
+
+  <rect x="300" y="196" width="340" height="74" rx="10" fill="#ffffff" stroke="#57606a"/>
+  <text x="318" y="222" font-weight="700" fill="#1f2328">1  load_data.py  (one-time import)</text>
+  <text x="318" y="244" fill="#57606a">clean CSV, insert into 3NF tables + JSONB docs</text>
+
+  <rect x="300" y="290" width="340" height="150" rx="10" fill="#ffffff" stroke="#57606a"/>
+  <text x="318" y="316" font-weight="700" fill="#1f2328">2  train.py  (scikit-learn 1.9)</text>
+  <text x="318" y="340" fill="#57606a">SQL query on v_customer_features</text>
+  <text x="318" y="362" fill="#57606a">preprocess: impute, one-hot, z-score</text>
+  <text x="318" y="384" fill="#57606a">Logistic Regression | Random Forest | kNN</text>
+  <text x="318" y="406" fill="#57606a">80/20 stratified test, 5-fold CV, metrics</text>
+  <text x="318" y="428" fill="#57606a">best F1 = champion -> champion.joblib</text>
+
+  <rect x="300" y="460" width="340" height="150" rx="10" fill="#ffffff" stroke="#57606a"/>
+  <text x="318" y="486" font-weight="700" fill="#1f2328">3  api.py  (FastAPI + Uvicorn, :8000)</text>
+  <text x="318" y="510" fill="#57606a">GET  /  dashboard from v_latest_risk</text>
+  <text x="318" y="532" fill="#57606a">GET  /api/high-risk, /api/runs</text>
+  <text x="318" y="554" fill="#57606a">POST /api/customers/{id}/score</text>
+  <text x="318" y="576" fill="#57606a">  SQL fetch -> predict -> UPSERT</text>
+  <text x="318" y="598" fill="#57606a">benchmark.py: relational vs JSONB timing</text>
+
+  <!-- db container -->
+  <rect x="780" y="150" width="360" height="480" rx="12" fill="#fbfcfd" stroke="#8c959f"/>
+  <text x="800" y="176" font-weight="600" fill="#57606a">Container "db"  (PostgreSQL 16, :5432)</text>
+
+  <rect x="800" y="196" width="320" height="150" rx="10" fill="#ffffff" stroke="#57606a"/>
+  <text x="818" y="222" font-weight="700" fill="#1f2328">Input data  (schema churn)</text>
+  <text x="818" y="246" fill="#57606a">customers, subscriptions,</text>
+  <text x="818" y="268" fill="#57606a">billing_accounts, churn_labels</text>
+  <text x="818" y="290" fill="#57606a">3 lookup tables (3NF)</text>
+  <text x="818" y="312" fill="#57606a">customer_documents (JSONB + GIN)</text>
+  <text x="818" y="334" fill="#57606a">view v_customer_features</text>
+
+  <rect x="800" y="380" width="320" height="130" rx="10" fill="#eaf3ff" stroke="#0969da" stroke-width="2"/>
+  <text x="818" y="406" font-weight="700" fill="#1f2328">Model output  (write-back)</text>
+  <text x="818" y="430" fill="#57606a">model_runs: params, metrics, champion</text>
+  <text x="818" y="452" fill="#57606a">predictions: probability, risk segment</text>
+  <text x="818" y="474" fill="#57606a">view v_latest_risk</text>
+  <text x="818" y="496" fill="#57606a">indexes on (run_id, segment, prob)</text>
+
+  <!-- arrows -->
+  <path d="M220 248 H300" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="226" y="238" font-size="12" fill="#57606a">CSV</text>
+
+  <path d="M640 233 H800" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="668" y="223" font-size="12" fill="#57606a">INSERT (SQL)</text>
+
+  <path d="M800 300 H640" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="668" y="292" font-size="12" fill="#57606a">SELECT features</text>
+
+  <path d="M640 400 H720 V440 H800" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#b)"/>
+  <text x="668" y="392" font-size="12" fill="#0969da">INSERT predictions</text>
+
+  <path d="M800 490 H640" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="668" y="482" font-size="12" fill="#57606a">SELECT risk</text>
+
+  <path d="M640 560 H740 V500 H800" fill="none" stroke="#0969da" stroke-width="2" marker-end="url(#b)"/>
+  <text x="668" y="578" font-size="12" fill="#0969da">UPSERT score</text>
+
+  <path d="M220 518 H300" fill="none" stroke="#57606a" stroke-width="1.6" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="130" y="592" text-anchor="middle" font-size="12" fill="#57606a">HTTP/JSON on port 8000</text>
+
+  <path d="M470 440 V460" fill="none" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+  <text x="480" y="455" font-size="12" fill="#57606a">champion.joblib</text>
+</svg>

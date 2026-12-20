@@ -1,0 +1,133 @@
+{
+  "source": "relational",
+  "fetch_ms": 66.75620500004698,
+  "write_ms": 1142.6160229999596,
+  "rows": 7043,
+  "churn_rate": 0.2653698707936959,
+  "champion": "Random Forest",
+  "importances": [
+    [
+      "cat__contract_Month-to-month",
+      0.1549022293638204
+    ],
+    [
+      "num__tenure_months",
+      0.15136105975214054
+    ],
+    [
+      "num__total_charges",
+      0.10221842786047218
+    ],
+    [
+      "num__monthly_charges",
+      0.08421592941474089
+    ],
+    [
+      "cat__contract_Two year",
+      0.07575175202448414
+    ],
+    [
+      "num__avg_monthly_spend",
+      0.07227536367857927
+    ],
+    [
+      "cat__internet_service_Fiber optic",
+      0.05767057588812921
+    ],
+    [
+      "cat__payment_method_Electronic check",
+      0.0428651361500899
+    ],
+    [
+      "num__n_services",
+      0.03196693956593528
+    ],
+    [
+      "cat__internet_service_No",
+      0.029308264762313532
+    ]
+  ],
+  "results": [
+    {
+      "model": "Logistic Regression",
+      "params": {
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 2000
+      },
+      "accuracy": 0.7402413058907026,
+      "precision": 0.506896551724138,
+      "recall": 0.786096256684492,
+      "f1": 0.6163522012578616,
+      "roc_auc": 0.8433064661964916,
+      "cv_f1_mean": 0.6293765898612237,
+      "cv_f1_std": 0.014459770543370923,
+      "train_ms": 34.61998599993876,
+      "confusion": [
+        [
+          749,
+          286
+        ],
+        [
+          80,
+          294
+        ]
+      ],
+      "run_id": 1
+    },
+    {
+      "model": "Random Forest",
+      "params": {
+        "n_estimators": 400,
+        "max_depth": 10,
+        "min_samples_leaf": 5,
+        "class_weight": "balanced"
+      },
+      "accuracy": 0.7572746628814763,
+      "precision": 0.5298507462686567,
+      "recall": 0.7593582887700535,
+      "f1": 0.6241758241758242,
+      "roc_auc": 0.8454842543077837,
+      "cv_f1_mean": 0.6377037268445749,
+      "cv_f1_std": 0.019263966557864224,
+      "train_ms": 1161.2180440000657,
+      "confusion": [
+        [
+          783,
+          252
+        ],
+        [
+          90,
+          284
+        ]
+      ],
+      "run_id": 2
+    },
+    {
+      "model": "k-Nearest Neighbors",
+      "params": {
+        "n_neighbors": 25,
+        "weights": "distance"
+      },
+      "accuracy": 0.7814052519517388,
+      "precision": 0.5976331360946746,
+      "recall": 0.5401069518716578,
+      "f1": 0.5674157303370787,
+      "roc_auc": 0.8118719160918649,
+      "cv_f1_mean": 0.579291140567658,
+      "cv_f1_std": 0.02444956730885993,
+      "train_ms": 19.1613370000141,
+      "confusion": [
+        [
+          899,
+          136
+        ],
+        [
+          172,
+          202
+        ]
+      ],
+      "run_id": 3
+    }
+  ]
+}
